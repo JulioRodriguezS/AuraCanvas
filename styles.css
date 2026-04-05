@@ -1,0 +1,486 @@
+:root {
+    /* Paleta Elegante y Sobria */
+    --bg-color: #F7F8FA;
+    --surface: #FFFFFF;
+    --text-main: #212529;
+    --text-muted: #6C757D;
+
+    /* Acentos Premium */
+    --accent: #112A46;
+    /* Azul profundo / verde oscuro */
+    --accent-hover: #1A3E66;
+    --accent-light: #EBF0F6;
+    --copper: #C27A59;
+    /* Detalles cálidos dorados/cobre */
+
+    /* Bordes y Sombras */
+    --border: #E9ECEF;
+    --shadow-sm: 0 4px 12px rgba(17, 42, 70, 0.04);
+    --shadow-md: 0 10px 30px rgba(17, 42, 70, 0.08);
+
+    /* Radio y transiciones */
+    --radius: 12px;
+    --radius-sm: 6px;
+    --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Reset y Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+/* Utilidades Ocultas */
+.hidden {
+    display: none !important;
+}
+
+/* --- ENCABEZADO --- */
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.logo span {
+    color: var(--copper);
+}
+
+.main-nav {
+    display: flex;
+    gap: 16px;
+}
+
+.nav-tab {
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 100px;
+    transition: var(--transition);
+}
+
+.nav-tab:hover {
+    color: var(--accent);
+    background: var(--bg-color);
+}
+
+.nav-tab.active {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+/* --- ESTRUCTURA PRINCIPAL (LAYOUT) --- */
+.store-container {
+    max-width: 1540px;
+    margin: 32px auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 280px 1fr 390px;
+    gap: 32px;
+    min-height: calc(100vh - 160px);
+}
+
+/* Paneles Laterales Generales */
+.panel-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.control-section {
+    margin-bottom: 24px;
+}
+
+.control-section h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.text-muted {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.text-sm {
+    font-size: 0.85rem;
+}
+
+.text-strong {
+    font-weight: 600;
+}
+
+.text-accent {
+    color: var(--accent);
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}
+
+.dashed-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 20px 0;
+}
+
+/* --- SELECTOR DE IMÁGENES --- */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.thumb-wrapper {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.thumb-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.thumb-wrapper:hover {
+    border-color: var(--accent-light);
+}
+
+.thumb-wrapper.selected {
+    border-color: var(--copper);
+}
+
+.thumb-wrapper.selected img {
+    transform: scale(1.05);
+}
+
+/* Botones genéricos form */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-main);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    background: var(--bg-color);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Opciones: Toggles y Selects */
+.form-group {
+    margin-top: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.toggle-group {
+    display: flex;
+    background: var(--bg-color);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    gap: 4px;
+}
+
+.toggle-group.multi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.toggle-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.toggle-btn:hover {
+    color: var(--text-main);
+}
+
+.toggle-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.custom-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: var(--surface);
+    color: var(--text-main);
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+}
+
+.custom-select:focus {
+    border-color: var(--accent);
+}
+
+
+/* --- PANEL CENTRAL: PREVISUALIZACIÓN --- */
+.preview-panel {
+    background: #EAECEF;
+    /* Fondo sutil para que resalte el producto */
+    border-radius: var(--radius);
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 650px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.preview-stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mockup Cuadro */
+.mockup-cuadro-container {
+    perspective: 1000px;
+}
+
+.mockup-cuadro {
+    background: #FFFFFF;
+    padding: 4%;
+    /* Passepartout */
+    border: 14px solid #1E1E1E;
+    /* Marco oscuro premium */
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.2),
+        inset 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    /* Efecto de textura sutil en el marco */
+}
+
+.mockup-cuadro::after {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    right: -14px;
+    bottom: -14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+/* Tamaños dinámicos simulados */
+.mockup-cuadro.vertical {
+    width: 320px;
+    height: 470px;
+}
+
+.mockup-cuadro.horizontal {
+    width: 470px;
+    height: 320px;
+}
+
+.design-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Llenar todo el lienzo */
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s;
+}
+
+/* Mockup Playera */
+.mockup-playera-container {
+    position: relative;
+    width: 400px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tshirt-vector {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.tshirt-print-area {
+    position: absolute;
+    top: 155px;
+    width: 160px;
+    height: 200px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    mix-blend-mode: multiply;
+    /* Integración realista al vector */
+    /* overflow: hidden; Para que no se salga del pecho si es grande */
+}
+
+#playeraDesign {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s;
+}
+
+/* --- PANEL DERECHO: CALCULADORA --- */
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.calc-row.total {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 16px;
+}
+
+/* --- FOOTER --- */
+.footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 1300px) {
+    .store-container {
+        grid-template-columns: 280px 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .calculator-panel {
+        grid-column: 1 / -1;
+        position: static;
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .store-container {
+        grid-template-columns: 1fr;
+    }
+
+    .control-panel,
+    .calculator-panel {
+        position: static;
+    }
+
+    .preview-panel {
+        order: -1;
+        /* Poner la previsualización arriba en móviles */
+        min-height: 500px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
